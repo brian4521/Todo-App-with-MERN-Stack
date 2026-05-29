@@ -10,6 +10,7 @@ const DB_PATH = "mongodb+srv://root:root@completecoding.u1asz.mongodb.net/todoap
 
 //Local Module
 const errorsController = require("./controllers/errors");
+const todoItemRouter = require('./routes/todoItemsRoute');
 
 
 const app = express();
@@ -19,6 +20,8 @@ const app = express();
 app.use(express.urlencoded());
 app.use(express.static(path.join(rootDir, 'public')))
 
+
+app.use("/api/todo",todoItemRouter)
 
 app.use(errorsController.pageNotFound);
 
