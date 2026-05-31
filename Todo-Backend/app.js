@@ -5,8 +5,10 @@ const path = require('path');
 const express = require('express');
 
 const { default: mongoose } = require('mongoose');
+const cors = require("cors")
+// const bodyParser = require("body-parser");
 
-const DB_PATH = "mongodb+srv://root:root@completecoding.u1asz.mongodb.net/todoapp?retryWrites=true&w=majority&appName=CompleteCoding";
+const DB_PATH = "mongodb+srv://root:root@codehype.qgks6p4.mongodb.net/todoapp?retryWrites=true&w=majority";
 
 //Local Module
 const errorsController = require("./controllers/errors");
@@ -18,10 +20,12 @@ const app = express();
 
 
 app.use(express.urlencoded());
-app.use(express.static(path.join(rootDir, 'public')))
 
+app.use(cors())
+app.use(express.json())
 
 app.use("/api/todo",todoItemRouter)
+
 
 app.use(errorsController.pageNotFound);
 
