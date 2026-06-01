@@ -5,9 +5,17 @@ import WelcomeMessage from "./components/WelcomeMessage";
 import "./App.css";
 import { useState } from "react";
 import { addItem } from "./services/itemServices";
+import { useEffect } from "react";
+import { getItems } from "./services/itemServices";
 
 function App() {
   const [todoItems, setTodoItems] = useState([]);
+
+  useEffect(() => {
+    getItems().then((items) => {
+      setTodoItems(items);
+    });
+  }, []);
 
   const handleNewItem = async (itemName, itemDueDate) => {
     console.log(`New Item Added: ${itemName} Date:${itemDueDate}`);
