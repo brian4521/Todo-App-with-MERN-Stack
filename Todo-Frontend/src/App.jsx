@@ -7,6 +7,7 @@ import { useState } from "react";
 import { addItem } from "./services/itemServices";
 import { useEffect } from "react";
 import { getItems } from "./services/itemServices";
+import { deleteItem } from "./services/itemServices";
 
 function App() {
   const [todoItems, setTodoItems] = useState([]);
@@ -25,8 +26,9 @@ function App() {
     setTodoItems(newTodoItems);
   };
 
-  const handleDeleteItem = (todoItemName) => {
-    const newTodoItems = todoItems.filter((item) => item.name !== todoItemName);
+  const handleDeleteItem = async (id) => {
+    const deletedItem = await deleteItem(id);
+    const newTodoItems = todoItems.filter((item) => item.id !== deletedItem);
     setTodoItems(newTodoItems);
   };
 

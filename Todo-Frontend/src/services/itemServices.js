@@ -27,11 +27,10 @@ export const markItemCompleted = async (id) => {
 } 
 
 export const deleteItem = async (id) => {
-  const response = await fetch(`http://localhost:3003/api/todo/${id}`, {
+  await fetch(`http://localhost:3003/api/todo/${id}`, {
     method: "DELETE",
   });
-  const result = await response.json();
-  return result._id;
+  return id
 }
  
 export const mapserverItemtoLocalItem = (serverItem) => {
